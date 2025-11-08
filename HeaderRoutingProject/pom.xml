@@ -1,0 +1,15 @@
+HTTP method: POST 
+Request URL: http://localhost:8290/services/HeaderBasedRoutingProxy
+Content-Type: text/xml;charset=UTF-8
+CustomHeader: application/json
+Message Body:
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header/>
+   <soapenv:Body>
+   <ser:getQuote xmlns:ser="http://services.samples" xmlns:xsd="http://services.samples/xsd">
+        <ser:request>
+            <xsd:symbol>IBM</xsd:symbol>
+        </ser:request>
+    </ser:getQuote>
+   </soapenv:Body>
+</soapenv:Envelope>
