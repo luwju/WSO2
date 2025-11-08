@@ -1,0 +1,42 @@
+openapi: 3.0.1
+info:
+  title: HealthcareAPI
+  description: API Definition of HealthcareAPI
+  version: 1.0.0
+servers:
+  - url: http://localhost:8290/healthcareapi
+  - url: https://localhost:8253/healthcareapi
+paths:
+  /querydoctor/{category}:
+    get:
+      summary: Get doctors by category
+      parameters:
+        - name: category
+          in: path
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response with doctor list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    hospital:
+                      type: string
+                    category:
+                      type: string
+                    availability:
+                      type: string
+                    fee:
+                      type: number
+        default:
+          description: Default response
